@@ -1,0 +1,147 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+
+const faqs = (await getCollection('faqs')).sort((a, b) => a.data.order - b.data.order);
+
+// Group by category, keeping the order categories first appear in
+const groups = new Map<string, typeof faqs>();
+for (const f of faqs) {
+  const list = groups.get(f.data.category) ?? [];
+  list.push(f);
+  groups.set(f.data.category, list);
+}
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+// Answers support simple formatting in faqs.json:
+//   blank line ("\n\n") = new paragraph
+//   lines starting with "- " = bulleted list
+type Block = { type: 'p'; text: string } | { type: 'ul'; items: string[] };
+const toBlocks = (answer: string): Block[] =>
+  answer
+    .split(/\n\s*\n/)
+    .map((chunk) => chunk.trim())
+    .filter(Boolean)
+    .map((chunk) => {
+      const lines = chunk.split('\n').map((l) => l.trim());
+      return lines.every((l) => l.startsWith('- '))
+        ? { type: 'ul', items: lines.map((l) => l.slice(2)) }
+        : { type: 'p', text: lines.join(' ') };
+    });
+
+// Plain-text version for search engines
+const plain = (answer: string) => answer.replace(/^- /gm, '').replace(/\s*\n+\s*/g, ' ').trim();
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.data.question,
+    acceptedAnswer: { '@type': 'Answer', text: plain(f.data.answer) },
+  })),
+};
+---
+
+<BaseLayout
+  title="FAQ's"
+  description={`Answers to common questions about ages, hours, enrollment, Early Start CT, meals, nap time, safety, and closures at ${site.name}.`}
+  schema={[faqSchema]}
+>
+  <PageHero
+    title="Frequently Asked Questions"
+    intro="Choosing child care comes with a lot of questions, and we’re happy to answer them. Here are some of the things families ask us most often."
+  >
+    <p class="prose-width mt-4">Don’t see what you’re looking for? Give us a call, send us a message, or schedule a tour.</p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a href={site.phoneHref} class="btn btn-primary">Call {site.phone}</a>
+      <a href="/contact/" class="btn btn-secondary">Send a message</a>
+      <a href="/contact/#tour" class="btn btn-secondary">Schedule a tour</a>
+    </div>
+  </PageHero>
+
+  <div class="container-page grid gap-12 py-16 lg:grid-cols-[14rem_1fr]">
+    <nav aria-label="FAQ topics" class="lg:sticky lg:top-28 lg:self-start">
+      <ul class="flex flex-wrap gap-2 lg:flex-col">
+        {
+          [...groups.keys()].map((c) => (
+            <li>
+              <a
+                href={`#${slug(c)}`}
+                class="block rounded-full bg-honey-soft px-4 py-2 font-bold text-bark no-underline hover:bg-honey lg:rounded-xl"
+              >
+                {c}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="max-w-3xl space-y-14">
+      {
+        [...groups.entries()].map(([category, items]) => (
+          <section id={slug(category)} aria-labelledby={`${slug(category)}-title`}>
+            <h2 id={`${slug(category)}-title`} class="section-title">{category}</h2>
+            <div class="mt-6 divide-y-2 divide-line border-y-2 border-line">
+              {items.map((f) => (
+                <details class="group py-1">
+                  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-bold [&::-webkit-details-marker]:hidden">
+                    {f.data.question}
+                    <span
+                      aria-hidden="true"
+                      class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sky text-sky-deep transition-transform group-open:rotate-45"
+                    >
+                      <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+                        <path d="M12 5v14M5 12h14" />
+                      </svg>
+                    </span>
+                  </summary>
+                  <div class="prose-width space-y-3 pb-5 text-twig">
+                    {toBlocks(f.data.answer).map((b) =>
+                      b.type === 'ul' ? (
+                        <ul class="space-y-1.5">
+                          {b.items.map((item) => (
+                            <li class="flex gap-3">
+                              <span aria-hidden="true" class="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-honey" />
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p>{b.text}</p>
+                      ),
+                    )}
+                    {f.data.cta === 'tour' && (
+                      <p class="pt-2">
+                        <a href="/contact/#tour" class="btn btn-primary">Schedule a tour</a>
+                      </p>
+                    )}
+                  </div>
+                </details>
+              ))}
+            </div>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+
+  <section class="section bg-sky" aria-labelledby="still-title">
+    <div class="container-page grid gap-8 md:grid-cols-[1.5fr_1fr] md:items-center">
+      <div>
+        <h2 id="still-title" class="section-title">Still Have Questions?</h2>
+        <p class="lead prose-width mt-4">
+          Every family, and every child, is different. We’d love to learn more about what you’re looking for and help you decide
+          whether KJ’s is the right fit.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 md:justify-end">
+        <a href="/contact/#tour" class="btn btn-primary">Schedule a tour</a>
+        <a href="/contact/" class="btn btn-secondary">Contact us</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

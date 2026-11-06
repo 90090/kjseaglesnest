@@ -1,0 +1,12 @@
+---
+// Stand-in for real photos. Swap for <Image> from 'astro:assets' once photos are available.
+interface Props {
+  label: string;
+  class?: string;
+}
+const { label, class: className = 'aspect-[4/3]' } = Astro.props;
+---
+
+<div class:list={['flex items-center justify-center rounded-3xl border-2 border-dashed border-twig/40 bg-honey-soft p-6 text-center text-twig', className]}>
+  <p class="font-bold">Photo: {label}</p>
+</div>

@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { Image } from 'astro:assets';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import aboutPhoto from '../assets/photos/about.webp';
+---
+
+<BaseLayout
+  title="About"
+  description={`Learn about ${site.name}: a family-centered, NAEYC accredited day care in ${site.address.city}, CT with certified staff, a secure building, and an anti-bias approach.`}
+>
+  <PageHero
+    title="About KJ's Eagles Nest"
+    intro="At KJ's Eagle Nest Learning Center, caring for children isn't simply what we do — it's what we've dedicateddecades to."
+  />
+
+  <section class="section">
+    <div class="container-page grid gap-12 lg:grid-cols-2 lg:items-center">
+      <div class="prose-width">
+        <h2 class="section-title">Our story</h2>
+        <p class="mt-5">
+          Founder, Lisa Fortier, has spent more than 40 years working with children and families, bringing a
+          lifetime of experience, compassion, and understanding into the center she created. After decades in early
+          childhood care, she opened KJ's Eagle Nest Learning Center with a vision for something deeply personal:
+          a place where children could feel safe, families could feel supported, and learning could happen in an
+          environment that truly feels like a community.
+        </p>
+        <p class="mt-4">
+          Since opening our doors in 2020, KJ's Eagle Nest Learning Center has continued to grow alongside the
+          families we serve. Today, our center is licensed to welcome up to 68 children, from infants as young as six
+          weeks through school age. And we're still growing — expanding our space and classrooms so we can
+          welcome more children while maintaining the personal, close-knit environment our families know us for.
+        </p>
+        <p class="mt-4">
+          Our growth may change the size of our center, but it won't change what's at the heart of it: knowing our
+          children, knowing our families, and making sure they feel like they belong here.
+        </p>
+        <h3 class="text-2xl mt-8">The Meaning Behind KJ's</h3>
+        <p class="mt-5">
+          The name KJ's Eagle Nest Learning Center holds a special place in our story. The center was named in
+          memory of Lisa's godson, Kenneth James, who passed away at a young age. His memory became part of
+          the inspiration behind creating a place centered around children, connection, and giving every child a place
+          to grow and soar. That meaning continues to be woven into who we are today.
+        </p>
+      </div>
+      <Image
+        src={aboutPhoto}
+        alt="The front of KJ's Eagle Nest Learning Center"
+        widths={[480, 800, 1200]}
+        sizes="(min-width: 1024px) 40vw, 100vw"
+        class="mt-8 aspect-[4/3] w-full rounded-3xl object-cover"
+      />
+    </div>
+  </section>
+
+  <section class="section bg-honey-soft" aria-labelledby="approach-title">
+    <div class="container-page">
+      <h2 id="approach-title" class="section-title">How We Learn & Grow</h2>
+      <h3 class="text-xl font-semibold">Learning at KJ's is built into each day through play, creativity, conversation, and age-appropriate activities that help children explore the world around them.</h3>
+      <div class="mt-10 grid gap-10 md:grid-cols-2">
+        <div>
+          <h3 class="text-2xl">Learning With Purpose</h3>
+          <p class="mt-3">
+            Our activities are guided by the Connecticut Early Learning and Development Standards (CT ELDS),
+            supporting important skills and developmental milestones as children grow.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-2xl">Something New to Discover</h3>
+          <p class="mt-3">
+            New themes give children opportunities to explore different ideas through stories, art, music, activities, and
+            play — keeping learning fun, engaging, and fresh.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-2xl">A Place for Every Child</h3>
+          <p class="mt-3">
+            We strive to create a welcoming and supportive environment where every child feels included, valued, and
+            encouraged to participate, learn, and grow in their own way.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-2xl">Building Communication Skills</h3>
+          <p class="mt-3">
+            American Sign Language is incorporated into the day by staff members who know ASL, giving children
+            another way to communicate and introducing them to signs as they learn.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="safety-title">
+    <div class="container-page">
+      <h2 id="safety-title" class="section-title">Safety & Peace of Mind</h2>
+      <h3 class="text-lg mt-5">
+        We know trusting someone with your child is a big decision. That's why creating a safe, secure, and caring
+        environment is at the heart of everything we do.
+      </h3>
+      <ul class="mt-10 grid gap-8 md:grid-cols-3">
+        <li>
+          <Icon name="shield" class="h-9 w-9 text-sky-deep" />
+          <h3 class="mt-3 text-xl">A Secure Environment</h3>
+          <p class="mt-2 text-twig">Our center features a secure entrance and cameras throughout the building, helping us maintain a safe
+          environment for the children in our care.</p>
+        </li>
+        <li>
+          <Icon name="heart" class="h-9 w-9 text-sky-deep" />
+          <h3 class="mt-3 text-xl">A Prepared & Caring Team</h3>
+          <p class="mt-2 text-twig">Our staff receives important safety training, including CPR, First Aid, and medication administration, with
+          team members holding additional certifications and training related to child care and early childhood
+          education.</p>
+        </li>
+        <li>
+          <Icon name="award" class="h-9 w-9 text-sky-deep" />
+          <h3 class="mt-3 text-xl">Licensed Child Care</h3>
+          <p class="mt-2 text-twig">KJ's Eagle Nest is a licensed child care provider through the Connecticut Office of Early Childhood and
+            follows state requirements designed to support the health, safety, and well-being of the children we serve.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-sky" aria-labelledby="contact-title">
+    <div class="container-page grid gap-8 md:grid-cols-[1.5fr_1fr] md:items-center">
+      <div>
+        <h2 id="contact-title" class="section-title">We keep you in the loop</h2>
+        <p class="lead prose-width mt-4">
+          We make our own decisions about weather and emergency closures rather than following the public schools, and we text each family directly when we close.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 md:justify-end">
+        <a href="/contact/#tour" class="btn btn-primary">Book a tour</a>
+        <a href="/faqs/" class="btn btn-secondary">Read the FAQ's</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

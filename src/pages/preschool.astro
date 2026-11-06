@@ -1,0 +1,192 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import PhotoPlaceholder from '../components/PhotoPlaceholder.astro';
+import TourForm from '../components/forms/TourForm';
+import { site } from '../data/site';
+import preschoolPhoto from '../assets/photos/preschool.webp';
+import { Image } from 'astro:assets';
+
+const learningAreas = [
+  {
+    name: 'Language & Early Literacy',
+    text: 'Building vocabulary, enjoying stories, communicating ideas, and beginning to recognize letters and sounds.',
+  },
+  {
+    name: 'Early Math',
+    text: 'Exploring numbers, counting, shapes, patterns, sorting, and early measuring concepts.',
+  },
+  {
+    name: 'Social & Emotional Growth',
+    text: 'Building friendships, expressing feelings, taking turns, working together, and becoming comfortable with classroom routines.',
+  },
+  {
+    name: 'Movement & Fine Motor Skills',
+    text: 'Running, climbing, creating, drawing, and strengthening the skills children will eventually use for writing and other classroom activities.',
+  },
+  {
+    name: 'Thinking & Problem Solving',
+    text: 'Asking questions, paying attention, remembering, experimenting, and finding new ways to solve problems.',
+  },
+  {
+    name: 'Exploring Our World',
+    text: 'Discovering nature, science, families, communities, and the world around us through conversation and hands-on experiences.',
+  },
+  {
+    name: 'Creativity & Imagination',
+    text: 'Art, music, movement, storytelling, and pretend play give children plenty of opportunities to express themselves and use their imaginations.',
+  },
+];
+
+// Upcoming monthly themes from the content collection (src/content/themes/)
+const buildMonth = new Date().toISOString().slice(0, 7);
+const upcoming = (await getCollection('themes'))
+  .filter((t) => t.data.month >= buildMonth)
+  .sort((a, b) => a.data.month.localeCompare(b.data.month))
+  .slice(0, 4);
+const monthName = (ym: string) => new Date(`${ym}-15T12:00:00`).toLocaleDateString('en-US', { month: 'long' });
+---
+
+<BaseLayout
+  title="Pre-School"
+  description={`Pre-School for ages 2 years, 9 months through 5 years, 11 months at ${site.name} in ${site.address.city}, CT. Kindergarten readiness informed by the CT Early Learning and Development Standards.`}
+>
+  <PageHero
+    title="Our Pre-School Program"
+    intro="Our Pre-School program welcomes children ages 2 years, 9 months through 5 years, 11 months and is designed to help them take their next big step feeling confident, capable, and excited to learn."
+  >
+    <p class="prose-width mt-4">
+      Through a balance of purposeful learning, hands-on activities, play, creativity, and everyday routines, children build the
+      academic, social, and independence skills that help prepare them for kindergarten, and everything that comes next.
+    </p>
+    <p class="mt-6 inline-block rounded-full bg-white px-4 py-2 font-bold text-bark">Big Kids in the Making</p>
+  </PageHero>
+
+  <!-- Kindergarten readiness -->
+  <section class="section" aria-labelledby="ready-title">
+    <div class="container-page grid gap-12 lg:grid-cols-2 lg:items-center">
+      <div class="prose-width">
+        <h2 id="ready-title" class="section-title">Getting Ready for Kindergarten, In Every Way</h2>
+        <p class="lead mt-4">Kindergarten readiness is about much more than knowing letters and numbers.</p>
+        <p class="mt-4">
+          Our Pre-School children learn through a combination of guided activities and play, with learning experiences informed by
+          the Connecticut Early Learning and Development Standards (CT ELDS).
+        </p>
+        <p class="mt-4">
+          Along the way, they’re also practicing the everyday skills that can make the transition to kindergarten feel easier:
+          listening during group activities, following routines, taking turns, asking for help, communicating with friends, making
+          choices, and becoming more independent.
+        </p>
+      </div>
+      <Image
+        src={preschoolPhoto}
+        alt="Pre-K Room Photo"
+        widths={[480, 800, 1200]}
+        sizes="(min-width: 1024px) 40vw, 100vw"
+        class="aspect-[4/3] w-full rounded-3xl object-cover"
+      />
+    </div>
+  </section>
+
+  <!-- Learning areas -->
+  <section class="section bg-honey-soft" aria-labelledby="learning-title">
+    <div class="container-page">
+      <h2 id="learning-title" class="section-title">Learning Happens All Day Long</h2>
+      <p class="lead prose-width mt-4">Every story, activity, conversation, and game is an opportunity to build new skills.</p>
+      <dl class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          learningAreas.map((a) => (
+            <div class="border-t-4 border-honey pt-4">
+              <dt class="font-display text-xl font-bold">{a.name}</dt>
+              <dd class="mt-2 text-twig">{a.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- Themes + belonging -->
+  <section class="section" aria-label="Themes and belonging">
+    <div class="container-page grid gap-12 lg:grid-cols-2">
+      <div>
+        <h2 class="section-title">Always Something New to Explore</h2>
+        <p class="lead prose-width mt-4">New themes and activities help keep learning exciting throughout the year.</p>
+        <p class="prose-width mt-4">
+          Books, art, music, science, conversation, and play can all connect around what children are exploring, giving them
+          different ways to experience an idea while building skills along the way.
+        </p>
+        <p class="prose-width mt-4 text-twig italic">And don’t be surprised if some of those conversations make their way home!</p>
+        {
+          upcoming.length > 0 && (
+            <ul class="mt-8 space-y-3" aria-label="Upcoming themes">
+              {upcoming.map((t) => (
+                <li class="flex items-baseline gap-4 rounded-2xl bg-sky px-5 py-4">
+                  <span class="w-24 shrink-0 font-bold text-sky-deep">{monthName(t.data.month)}</span>
+                  <span>
+                    <strong>{t.data.themes}</strong>
+                    <span class="block text-twig">{t.data.specialDays}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+
+      <div class="rounded-[var(--radius-panel)] bg-sky p-8 sm:p-10 lg:self-start">
+        <h2 class="section-title">A Classroom Where Children Can Belong</h2>
+        <p class="mt-4">
+          Every child comes into our classroom with their own personality, strengths, experiences, and needs.
+        </p>
+        <p class="mt-4">
+          Our goal is to create a welcoming environment where children feel comfortable being themselves, participating with their
+          classmates, and growing at their own pace.
+        </p>
+        <p class="mt-4">
+          If your child needs additional support, we encourage you to <a href="/contact/">talk with our team</a> about their
+          individual needs and how we may be able to support them.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Early Start -->
+  <section class="section bg-sky" aria-labelledby="early-start-title">
+    <div class="container-page grid gap-8 md:grid-cols-[1.5fr_1fr] md:items-center">
+      <div>
+        <h2 id="early-start-title" class="section-title">Early Start CT Welcome Here</h2>
+        <p class="prose-width mt-4">
+          KJ’s Eagles Nest Learning Center participates in Early Start CT, helping make quality early childhood education more
+          accessible to eligible Connecticut families.
+        </p>
+        <p class="prose-width mt-4">
+          Have questions about Early Start CT or whether it may be an option for your family? Our team can help you understand where
+          to start.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 md:justify-end">
+        <a href="/contact/" class="btn btn-primary">Talk with our team</a>
+        <a href="/contact/#enroll" class="btn btn-secondary">How to enroll</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tour -->
+  <section class="section" aria-labelledby="tour-title">
+    <div class="container-page">
+      <div class="rounded-[var(--radius-panel)] bg-honey-soft px-6 py-10 sm:px-12 sm:py-14">
+        <h2 id="tour-title" class="section-title">Come Experience Pre-K at KJ’s</h2>
+        <p class="lead prose-width mt-3">The best way to picture your child here is to see it for yourself.</p>
+        <p class="prose-width mt-3">
+          Tour our Pre-K classroom, meet our teachers, ask questions, and learn more about what your child’s days at KJ’s could look
+          like.
+        </p>
+        <div class="mt-8 max-w-3xl">
+          <TourForm client:visible />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

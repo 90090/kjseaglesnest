@@ -1,0 +1,27 @@
+---
+import { programs } from '../data/site';
+---
+
+<!-- Programs shown as a growth path, since the rooms are a real age sequence -->
+<ol class="relative grid gap-8 md:grid-cols-4 md:gap-6">
+  <span aria-hidden="true" class="absolute top-5 bottom-5 left-5 w-1 rounded-full bg-honey md:top-5 md:right-[12.5%] md:bottom-auto md:left-[12.5%] md:h-1 md:w-auto"></span>
+  {
+    programs.map((p, i) => (
+      <li class="relative flex gap-5 md:flex-col md:items-center md:text-center">
+        <span
+          class="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-4 border-white bg-bark font-display text-lg font-bold text-honey"
+          aria-hidden="true"
+        >
+          {i + 1}
+        </span>
+        <div>
+          <h3 class="text-2xl">
+            <a href={p.href} class="text-bark no-underline hover:underline">{p.name}</a>
+          </h3>
+          <p class="mt-1 font-bold text-sky-deep">{p.ages}</p>
+          <p class="mt-2 text-twig">{p.summary}</p>
+        </div>
+      </li>
+    ))
+  }
+</ol>

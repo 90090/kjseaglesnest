@@ -1,0 +1,78 @@
+---
+import { getCollection, render } from 'astro:content';
+
+// All upcoming months are rendered; a tiny script shows the one for the visitor's current month,
+// so a month added in advance switches over on the 1st without needing a rebuild.
+const themes = (await getCollection('themes')).sort((a, b) => a.data.month.localeCompare(b.data.month));
+
+const buildMonth = new Date().toISOString().slice(0, 7);
+const pastOrCurrent = themes.filter((t) => t.data.month <= buildMonth);
+const fallback = pastOrCurrent.at(-1) ?? themes[0];
+
+// Only ship the fallback month plus upcoming months
+const shipped = themes.filter((t) => t.data.month >= (fallback?.data.month ?? ''));
+const rendered = await Promise.all(shipped.map(async (t) => ({ entry: t, Content: (await render(t)).Content })));
+
+const monthName = (ym: string) => new Date(`${ym}-15T12:00:00`).toLocaleDateString('en-US', { month: 'long' });
+
+type Data = (typeof themes)[number]['data'];
+// Label, value, and whether it spans the full width
+const fieldsFor = (d: Data) =>
+  (
+    [
+      ['Themes', d.themes, true],
+      ['Color', d.color, false],
+      ['Shape', d.shape, false],
+      ['Number', d.number, false],
+      ['Alphabet Letters', d.letters, false],
+      ['Position in Space', d.position, false],
+      ['Object', d.object, false],
+      ['Special Days', d.specialDays, true],
+    ] as const
+  ).filter(([, value]) => value);
+---
+
+{
+  fallback && (
+    <div class="theme-of-month">
+      {rendered.map(({ entry, Content }) => (
+        <article data-month={entry.data.month} hidden={entry.id !== fallback.id}>
+          <p class="font-bold text-sky-deep">Theme of the Month</p>
+          <h3 class="mt-1 text-4xl sm:text-5xl">{monthName(entry.data.month)}</h3>
+
+          <dl class="mt-6 grid gap-3 sm:grid-cols-2">
+            {fieldsFor(entry.data).map(([label, value, wide]) => (
+              <div class:list={['rounded-2xl bg-white px-4 py-3', wide && 'sm:col-span-2']}>
+                <dt class="text-sm font-bold text-sky-deep">{label}</dt>
+                <dd class="mt-0.5 flex items-center gap-2 text-lg font-bold">
+                  {label === 'Color' && (
+                    <span
+                      aria-hidden="true"
+                      class="h-4 w-4 shrink-0 rounded-full border border-black/10"
+                      style={`background-color: ${String(value).toLowerCase()}`}
+                    />
+                  )}
+                  {value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <div class="mt-4 text-twig empty:hidden">
+            <Content />
+          </div>
+        </article>
+      ))}
+    </div>
+  )
+}
+
+<script>
+  const now = new Date();
+  const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+  document.querySelectorAll<HTMLElement>('.theme-of-month').forEach((wrap) => {
+    const match = wrap.querySelector<HTMLElement>(`[data-month="${ym}"]`);
+    if (!match) return;
+    wrap.querySelectorAll<HTMLElement>('[data-month]').forEach((el) => (el.hidden = el !== match));
+  });
+</script>

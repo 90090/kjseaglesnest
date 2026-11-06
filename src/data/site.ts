@@ -1,0 +1,71 @@
+// Central business info. Everything marked TODO is a placeholder to replace.
+
+export const site = {
+  name: "KJ's Eagles Nest Learning Center",
+  shortName: "KJ's Eagles Nest",
+  tagline: 'Infant care, preschool, and before and after school programs in Connecticut.',
+
+
+  phone: '(475) 233-2918',
+  phoneHref: 'tel:+14752332918',
+  email: 'info@example.com',
+  address: {
+    street: '553 Plank Rd',
+    city: 'Waterbury',
+    state: 'CT',
+    zip: '06705',
+  },
+
+  hours: [
+    { days: 'Monday to Friday', time: '7:30 AM to 5:30 PM' },
+    { days: 'Saturday and Sunday', time: 'Closed' },
+  ],
+
+  // TODO: CT Office of Early Childhood license number
+  licenseNumber: 'DCCC-00000',
+
+  // TODO: Waterbury public schools whose buses drop off here
+  busRoutes: ['All Magnet Schools', 'Dual Language', 'Gilmartin etc.'],
+
+  enrollmentPacketUrl: '/documents/enrollment-packet.pdf',
+} as const;
+
+export const fullAddress = `${site.address.street}, ${site.address.city}, ${site.address.state} ${site.address.zip}`;
+export const directionsUrl = `https://maps.app.goo.gl/Q1XgRjZJzk8tFXAY8`;
+
+export const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/about/', label: 'About' },
+  { href: '/day-care-services/', label: 'Day Care Services' },
+  { href: '/preschool/', label: 'Pre-School' },
+  { href: '/faqs/', label: "FAQ's" },
+  { href: '/staff/', label: 'Staff' },
+  { href: '/contact/', label: 'Contact Us' },
+] as const;
+
+export const programs = [
+  {
+    name: 'Infant',
+    ages: '6 weeks to 1 year',
+    summary: 'Nurturing, individualized care that follows your baby’s natural feeding and sleep schedule, with plenty of one-on-one attention.',
+    href: '/day-care-services/#infant',
+  },
+  {
+    name: 'Waddler',
+    ages: '10 months to 2 years',
+    summary: 'A safe space for little ones to crawl, cruise, explore, and take those exciting first steps — while building early language and communication skills.',
+    href: '/day-care-services/#waddler',
+  },
+  {
+    name: 'Toddler',
+    ages: '2 to 3 years',
+    summary: 'Play-based learning, growing independence, simple routines, and lots of opportunities to practice sharing, communicating, and being a good friend.',
+    href: '/day-care-services/#toddler',
+  },
+  {
+    name: 'Pre-K',
+    ages: '2 years 9 months to 5 years',
+    summary: 'Purposeful learning and play designed to build confidence, independence, and kindergarten readiness, guided by the Connecticut Early Learning and Development Standards.',
+    href: '/preschool/',
+  },
+] as const;

@@ -1,0 +1,262 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import PhotoPlaceholder from '../components/PhotoPlaceholder.astro';
+import Icon from '../components/Icon.astro';
+import TourForm from '../components/forms/TourForm';
+import { site } from '../data/site';
+import infantPhoto from '../assets/photos/infant.webp';
+import waddlerPhoto from '../assets/photos/waddler.webp';
+import toddlerPhoto from '../assets/photos/toddler.webp';
+import { Image } from 'astro:assets';
+
+const rooms = [
+  {
+    id: 'infant',
+    name: 'Infant Care',
+    navLabel: 'Infant',
+    ages: '6 weeks to 1 year',
+    tagline: 'Lots of love, individual attention, and care that follows your baby’s rhythm.',
+    paragraphs: [
+      'We know leaving your baby in someone else’s care is a big step. Our infant room is designed to provide the comfort, attention, and nurturing environment babies need while giving parents confidence in where their little one spends the day.',
+      'Rather than expecting every baby to follow the same routine, feeding and sleep are based on your baby’s individual schedule. Throughout the day, teachers hold, talk, sing, read, and play with babies while encouraging early development and building strong, trusting relationships.',
+    ],
+    listTitle: 'Your baby’s day may include:',
+    points: [
+      'Feeding and naps based on their individual schedule',
+      'Tummy time and age-appropriate movement',
+      'Songs, stories, and sensory experiences',
+      'One-on-one interaction with teachers',
+      'Introduction to simple American Sign Language',
+      'Plenty of cuddles, conversation, and encouragement',
+    ],
+    closing:
+      'And because we know parents want to know about all those little moments, communication with families is an important part of our day.',
+    photo: 'infant room, teacher interacting with a baby',
+  },
+  {
+    id: 'waddler',
+    name: 'Waddler Care',
+    navLabel: 'Waddler',
+    ages: '10 months to 2 years',
+    tagline: 'A safe place for big discoveries and exciting firsts.',
+    paragraphs: [
+      'Crawling. Cruising. First steps. First words. This stage brings something new almost every day.',
+      'Our waddler classroom gives children the freedom to safely explore as they become more mobile, curious, and independent. Teachers encourage movement, early communication, social interaction, and learning through play while providing the consistency and reassurance young children still need.',
+    ],
+    listTitle: 'Your waddler’s day may include:',
+    points: [
+      'Safe opportunities to crawl, climb, cruise, and walk',
+      'Music, stories, movement, and sensory play',
+      'Early words and American Sign Language',
+      'Simple routines that create consistency',
+      'Opportunities to explore and make choices',
+      'Playing and interacting alongside friends',
+      'Encouragement as independence begins to grow',
+    ],
+    closing: 'It’s a busy stage, and we love being there for all those little milestones.',
+    photo: 'waddler room, children safely exploring',
+  },
+  {
+    id: 'toddler',
+    name: 'Toddler Care',
+    navLabel: 'Toddler',
+    ages: '2 to 3 years',
+    tagline: 'More independence, more imagination, and plenty of learning through play.',
+    paragraphs: [
+      'Toddlers are discovering what they can do, what they like, and how to interact with the world around them. Our toddler program gives children plenty of opportunities to move, create, explore, communicate, and play while introducing routines and learning experiences that help prepare them for the next stage.',
+      'Teachers encourage children to try things for themselves while still providing the guidance, reassurance, and support they need.',
+    ],
+    listTitle: 'Your toddler’s day may include:',
+    points: [
+      'Hands-on, age-appropriate learning activities',
+      'Art, music, stories, and imaginative play',
+      'Indoor and outdoor movement',
+      'Practicing sharing and taking turns',
+      'Building language and communication skills',
+      'Learning classroom routines',
+      'Opportunities to make choices and build independence',
+      'New themes and activities to keep learning exciting',
+    ],
+    closing: 'Every activity is another opportunity to build confidence, curiosity, and important early skills.',
+    photo: 'toddler classroom, children engaged in an activity',
+  },
+];
+
+const rhythm = [
+  {
+    icon: 'apple',
+    title: 'Snacks & Meals',
+    text: 'We provide a morning and afternoon snack. Families pack their child’s meals from home.',
+  },
+  {
+    icon: 'moon',
+    title: 'Rest & Recharge',
+    text: 'Our scheduled nap period is 12:00–2:30 PM. Infants follow their own individual sleep schedules.',
+  },
+  {
+    icon: 'book',
+    title: 'Learning Throughout the Day',
+    text: 'Activities are designed to support children as they develop new skills through play, exploration, creativity, and interaction with their teachers and friends.',
+  },
+  {
+    icon: 'phone',
+    title: 'Keeping Families Informed',
+    text: 'We make closure decisions based on conditions affecting our center rather than automatically following public school closings. Families receive closure and delay information directly from us.',
+  },
+] as const;
+
+const pill = 'rounded-full bg-white px-4 py-2 font-bold text-bark no-underline hover:bg-honey-soft';
+---
+
+<BaseLayout
+  title="Day Care Services"
+  description={`Infant, waddler, and toddler care plus before and after school programs at ${site.name} in ${site.address.city}, CT. Early Start CT families welcome.`}
+>
+  <PageHero
+    title="Our Day Care Program"
+    intro="From your baby’s first days away from home to the exciting toddler years, KJ’s Eagles Nest Learning Center provides a nurturing place for children to learn, explore, and grow. Our classrooms are designed around each stage of development, with familiar routines, age-appropriate learning, plenty of play, and teachers who take the time to truly get to know each child. As children grow, they can move through our programs surrounded by familiar faces, friends, and a community that already knows and cares about them."
+  >
+    <nav aria-label="On this page" class="mt-8 flex flex-wrap gap-2">
+      {rooms.map((r) => <a href={`#${r.id}`} class={pill}>{r.navLabel}</a>)}
+      <a href="#school-age" class={pill}>Before and after school</a>
+      <a href="/preschool/" class={pill}>Pre-K</a>
+    </nav>
+  </PageHero>
+
+  <!-- Rooms -->
+  <div class="container-page">
+    {
+      rooms.map((r, i) => (
+        <section
+          id={r.id}
+          class="grid gap-10 border-b border-line py-16 last:border-0 md:grid-cols-2 md:items-start"
+          aria-labelledby={`${r.id}-title`}
+        >
+          <div class:list={[i % 2 === 1 && 'md:order-2']}>
+            <p class="font-bold text-sky-deep">{r.ages}</p>
+            <h2 id={`${r.id}-title`} class="section-title mt-1">{r.name}</h2>
+            <p class="lead prose-width mt-3">{r.tagline}</p>
+
+            {r.paragraphs.map((p) => <p class="prose-width mt-4">{p}</p>)}
+
+            <h3 class="mt-8 font-sans text-lg font-bold">{r.listTitle}</h3>
+            <ul class="mt-3 space-y-2">
+              {r.points.map((p) => (
+                <li class="flex gap-3">
+                  <span aria-hidden="true" class="mt-2.5 h-2.5 w-2.5 shrink-0 rounded-full bg-honey" />
+                  {p}
+                </li>
+              ))}
+            </ul>
+
+            <p class="prose-width mt-6 text-twig italic">{r.closing}</p>
+          </div>
+          
+          <Image
+            src={r.id === 'infant' ? infantPhoto : r.id === 'waddler' ? waddlerPhoto : toddlerPhoto}
+            alt={r.photo}
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 1024px) 40vw, 100vw"
+            class="aspect-[4/3] w-full rounded-3xl object-cover md:sticky md:top-28"
+          />
+        </section>
+      ))
+    }
+  </div>
+
+  <!-- Daily rhythm -->
+  <section class="section bg-honey-soft" aria-labelledby="rhythm-title">
+    <div class="container-page">
+      <h2 id="rhythm-title" class="section-title">A Rhythm Children Can Count On</h2>
+      <p class="lead prose-width mt-4">
+        Young children thrive when their days feel familiar and predictable, while still leaving plenty of room for play,
+        exploration, and fun.
+      </p>
+      <ul class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+        {
+          rhythm.map((item) => (
+            <li class="flex gap-4">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-sky-deep">
+                <Icon name={item.icon} />
+              </span>
+              <div>
+                <h3 class="text-xl">{item.title}</h3>
+                <p class="mt-2">{item.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Before & after school -->
+  <section id="school-age" class="section" aria-labelledby="school-age-title">
+    <div class="container-page grid gap-10 md:grid-cols-2 md:items-start">
+      <div>
+        <p class="font-bold text-sky-deep">Before &amp; After School Care</p>
+        <h2 id="school-age-title" class="section-title mt-1">A Familiar Place Before and After the School Day</h2>
+        <p class="lead prose-width mt-4">KJ’s isn’t only for little ones.</p>
+        <p class="prose-width mt-4">
+          Our before and after school program gives school-age children a safe, welcoming place to start or finish their day
+          while giving working families another option for care outside of school hours.
+        </p>
+        <p class="prose-width mt-4">
+          Transportation is available from select Waterbury public schools, with buses dropping children directly at our center.
+        </p>
+      </div>
+      <div class="rounded-3xl bg-sky p-6 sm:p-8">
+        <div class="flex items-center gap-3">
+          <Icon name="bus" class="h-8 w-8 text-sky-deep" />
+          <h3 class="text-xl">Bus transportation currently available from:</h3>
+        </div>
+        <ul class="mt-4 space-y-2">
+          {site.busRoutes.map((s) => <li class="rounded-xl bg-white px-4 py-2.5 font-bold">{s}</li>)}
+        </ul>
+        <p class="mt-4 text-sm text-twig">
+          Don’t see your child’s school? <a href="/contact/">Contact us</a> to ask about current transportation options and availability.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Early Start -->
+  <section class="section bg-sky" aria-labelledby="early-start-title">
+    <div class="container-page grid gap-8 md:grid-cols-[1.5fr_1fr] md:items-center">
+      <div>
+        <p class="font-bold text-sky-deep">Making Quality Child Care More Accessible</p>
+        <h2 id="early-start-title" class="section-title mt-1">Early Start CT Families Welcome</h2>
+        <p class="prose-width mt-4">We believe families should have access to quality child care.</p>
+        <p class="prose-width mt-4">
+          KJ’s Eagles Nest participates in Early Start CT, which may help eligible families reduce the cost of care based on
+          program qualifications.
+        </p>
+        <p class="prose-width mt-4">
+          Not sure if your family qualifies? Talk with our team. We can help point you toward information about the program and
+          the next steps for applying.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 md:justify-end">
+        <a href="/contact/" class="btn btn-primary">Talk with our team</a>
+        <a href="/contact/#enroll" class="btn btn-secondary">How to enroll</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tour CTA -->
+  <section class="section" aria-labelledby="tour-title">
+    <div class="container-page">
+      <div class="rounded-[var(--radius-panel)] bg-honey-soft px-6 py-10 sm:px-12 sm:py-14">
+        <h2 id="tour-title" class="section-title">Come See KJ’s for Yourself</h2>
+        <p class="lead prose-width mt-3">
+          Reading about a child care center can only tell you so much. Come experience the classrooms, meet the people who could
+          become part of your child’s day, and see what makes KJ’s feel different.
+        </p>
+        <div class="mt-8 max-w-3xl">
+          <TourForm client:visible />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

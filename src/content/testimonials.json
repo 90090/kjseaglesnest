@@ -1,0 +1,23 @@
+[
+  {
+    "id": "t1",
+    "quote": "Placeholder testimonial. A parent's words about what their family loves about KJ's Eagles Nest.",
+    "name": "[Parent name]",
+    "relation": "Parent of a toddler",
+    "featured": true
+  },
+  {
+    "id": "t2",
+    "quote": "Placeholder testimonial. Ideally from a parent who went here as a child and now brings their own kids.",
+    "name": "[Parent name]",
+    "relation": "Former student, now a parent",
+    "featured": true
+  },
+  {
+    "id": "t3",
+    "quote": "Placeholder testimonial about the teachers, communication, or how their child has grown.",
+    "name": "[Parent name]",
+    "relation": "Parent of a Pre-K student",
+    "featured": true
+  }
+]

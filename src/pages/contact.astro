@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactForm from '../components/forms/ContactForm';
+import TourForm from '../components/forms/TourForm';
+import { site, fullAddress, directionsUrl } from '../data/site';
+
+const earlyStartDocs = ['Family size', 'Proof of address', 'Recent pay stubs'];
+
+// Keyless Google Maps embed built from the address in src/data/site.ts
+const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(fullAddress)}&output=embed`;
+---
+
+<BaseLayout
+  title="Contact Us"
+  description={`Contact ${site.name} in ${site.address.city}, CT. Book a tour, ask a question, or download the enrollment packet.`}
+>
+  <PageHero title="Contact us" intro="Questions about programs, openings, or Early Start? Send a message or give us a call." />
+
+  <section class="section">
+    <div class="container-page grid gap-12 lg:grid-cols-[1.6fr_1fr]">
+      <div>
+        <h2 class="section-title">Send a message</h2>
+        <div class="mt-8">
+          <ContactForm client:visible />
+        </div>
+      </div>
+
+      <aside class="space-y-8 rounded-3xl bg-sky p-6 sm:p-8 lg:self-start" aria-label="Contact details">
+        <div>
+          <h2 class="text-xl">Call or email</h2>
+          <p class="mt-2"><a href={site.phoneHref} class="text-lg font-bold">{site.phone}</a></p>
+          <p class="mt-1"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        </div>
+        <div>
+          <h2 class="text-xl">Visit</h2>
+          <address class="mt-2 not-italic">{fullAddress}</address>
+          <p class="mt-1"><a href={directionsUrl} target="_blank" rel="noopener noreferrer">Get directions<span class="sr-only"> (opens in a new tab)</span></a></p>
+          <div class="mt-4 overflow-hidden rounded-2xl border-2 border-white bg-white">
+            <iframe
+              src={mapEmbedUrl}
+              title={`Map showing ${site.name} at ${fullAddress}`}
+              class="block aspect-[4/3] w-full"
+              style="border: 0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+        <div>
+          <h2 class="text-xl">Hours</h2>
+          <dl class="mt-2 space-y-1">
+            {
+              site.hours.map((h) => (
+                <div>
+                  <dt class="font-bold">{h.days}</dt>
+                  <dd>{h.time}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+        <p class="text-sm text-twig">We text families directly about closures, so make sure we have your current cell number.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="tour" class="section bg-honey-soft" aria-labelledby="tour-title">
+    <div class="container-page">
+      <h2 id="tour-title" class="section-title">Book a tour</h2>
+      <p class="lead prose-width mt-3">
+        The best way to get to know us is to visit. Leave your name and email and we’ll reach out to find a time that works for you.
+      </p>
+      <div class="mt-8 max-w-3xl">
+        <TourForm client:visible />
+      </div>
+    </div>
+  </section>
+
+  <section id="enroll" class="section" aria-labelledby="enroll-title">
+    <div class="container-page">
+      <h2 id="enroll-title" class="section-title">How to enroll</h2>
+      <ol class="mt-10 grid gap-8 md:grid-cols-3">
+        <li>
+          <span class="flex h-11 w-11 items-center justify-center rounded-full bg-bark font-display text-lg font-bold text-honey" aria-hidden="true">1</span>
+          <h3 class="mt-4 text-xl">Book a tour</h3>
+          <p class="mt-2 text-twig">See the classrooms, meet the teachers, and ask anything. <a href="#tour">Request a tour</a>.</p>
+        </li>
+        <li>
+          <span class="flex h-11 w-11 items-center justify-center rounded-full bg-bark font-display text-lg font-bold text-honey" aria-hidden="true">2</span>
+          <h3 class="mt-4 text-xl">Fill out the enrollment packet</h3>
+          <p class="mt-2 text-twig">
+            We’ll give you a packet at your tour, or you can <a href={site.enrollmentPacketUrl} download>download the enrollment packet (PDF)</a> now.
+          </p>
+        </li>
+        <li>
+          <span class="flex h-11 w-11 items-center justify-center rounded-full bg-bark font-display text-lg font-bold text-honey" aria-hidden="true">3</span>
+          <h3 class="mt-4 text-xl">Bring it back to us</h3>
+          <p class="mt-2 text-twig">Drop off the completed packet and any documents in person. We’ll confirm your child’s start date.</p>
+        </li>
+      </ol>
+
+      <div class="mt-12 rounded-3xl bg-sky p-6 sm:p-8">
+        <h3 class="text-2xl">Enrolling through Early Start</h3>
+        <p class="prose-width mt-3">
+          Early Start CT is a subsidized program that helps lower-income families afford quality care. To enroll through Early Start, bring:
+        </p>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {earlyStartDocs.map((d) => <li class="rounded-full bg-white px-4 py-2 font-bold">{d}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

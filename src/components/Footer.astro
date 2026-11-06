@@ -1,0 +1,56 @@
+---
+import { nav, site, fullAddress, directionsUrl } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-auto bg-bark text-white">
+  <div class="container-page grid gap-10 py-14 md:grid-cols-[1.2fr_1fr_1fr]">
+    <div>
+      <div class="inline-block rounded-2xl bg-white p-3">
+        <img src="/images/logo.svg" alt={site.name} width="112" height="100" class="h-24 w-auto" loading="lazy" />
+      </div>
+      <p class="mt-5 max-w-xs text-white/85">
+        Licensed by the Connecticut Office of Early Childhood, license #{site.licenseNumber}. NAEYC accredited.
+      </p>
+    </div>
+
+    <div>
+      <h2 class="text-xl text-white">Visit or call</h2>
+      <address class="mt-4 space-y-2 not-italic text-white/85">
+        <p><a href={directionsUrl} class="text-white decoration-honey">{fullAddress}</a></p>
+        <p><a href={site.phoneHref} class="text-white decoration-honey">{site.phone}</a></p>
+        <p><a href={`mailto:${site.email}`} class="text-white decoration-honey">{site.email}</a></p>
+      </address>
+      <dl class="mt-5 space-y-1 text-white/85">
+        {
+          site.hours.map((h) => (
+            <div>
+              <dt class="inline font-bold text-white">{h.days}:</dt> <dd class="inline">{h.time}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <nav aria-label="Footer">
+      <h2 class="text-xl text-white">Explore</h2>
+      <ul class="mt-4 space-y-2">
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href} class="text-white/85 no-underline hover:text-white hover:underline">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        <li><a href="/contact/#tour" class="font-bold text-honey no-underline hover:underline">Book a tour</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="border-t border-white/15">
+    <p class="container-page py-5 text-sm text-white/70">
+      &copy; {year} {site.name}. Closures are texted directly to families.
+    </p>
+  </div>
+</footer>

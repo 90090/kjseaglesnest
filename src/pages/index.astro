@@ -1,11 +1,180 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProgramPath from '../components/ProgramPath.astro';
+import ThemeOfMonth from '../components/ThemeOfMonth.astro';
+import Icon from '../components/Icon.astro';
+import TourForm from '../components/forms/TourForm';
+import { site } from '../data/site';
+import homePhoto from '../assets/photos/home.webp';
+import { Image } from 'astro:assets';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const testimonials = (await getCollection('testimonials', (t) => t.data.featured)).slice(0, 3);
+
+const assurances = [
+  { icon: 'award', title: 'Licensed and soon to be NAEYC accredited', text: `Licensed by the Connecticut Office of Early Childhood and working on accreditation by NAEYC, reflecting our commitment to high-quality early childhood education.` },
+  { icon: 'heart', title: 'Certified staff', text: 'Our team is certified in First Aid, CPR, and medication administration, helping us providesafe and attentive care throughout the day.' },
+  { icon: 'shield', title: 'A Safe & Secure Environment', text: 'Our center features a coded entrance and cameras throughout the building for added security and peace of mind.' },
+  { icon: 'home', title: 'Affordable Care Through Early Start CT', text: 'Eligible families may access subsidized care through Connecticut\'s Early Start program, helping make quality child care more affordable.' },
+  { icon: 'hands', title: 'ASL in the classroom', text: 'American Sign Language is naturally incorporated into the classroom, giving children another way to communicate, learn, and express themselves.' },
+  { icon: 'phone', title: 'Direct Family Communication', text: 'When weather or unexpected circumstances affect our schedule, families receive closure and delay updates directly from us by text.' },
+] as const;
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout
+  title="Home"
+  description={`${site.name} offers infant care, toddler care, Pre-K, and before and after school programs in ${site.address.city}, CT. NAEYC accredited. Early Start families welcome.`}
+>
+  <!-- Hero: the eagle perches on the top edge of the panel -->
+  <section class="container-page pt-28 sm:pt-40">
+    <div class="relative rounded-[var(--radius-panel)] bg-sky px-8 pt-10 pb-12 sm:px-12 sm:pt-16 sm:pb-16">
+      <img
+        src="/images/eagle.svg"
+        alt=""
+        width="177"
+        height="150"
+        class="pointer-events-none absolute right-5 bottom-[calc(100%-2.25rem)] w-28 sm:right-12 sm:w-36 lg:right-20 lg:w-40"
+      />
+      <h1 class="max-w-[13ch] text-5xl sm:text-6xl lg:text-7xl">Where Little Ones Learn, Grow & Belong</h1>
+      <p class="lead prose-width mt-6">
+        Care that feels like family, with learning experiences designed to help every child grow with confidence.
+        Providing infant care, preschool, and before and after school programs serving the Greater {site.address.city} Region in Connecticut.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/contact/#tour" class="btn btn-primary">Book a tour</a>
+        <a href="#programs" class="btn btn-secondary">See our programs</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Assurances -->
+  <section class="section" aria-labelledby="assurances-title">
+    <div class="container-page">
+      <h2 id="assurances-title" class="section-title">What families can count on</h2>
+      <p class="lead prose-width mt-6">
+        Choosing the right care means knowing your
+        child is in a safe, supportive environment every day.
+      </p>
+      <ul class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          assurances.map((a) => (
+            <li class="flex gap-4">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-honey-soft text-bark">
+                <Icon name={a.icon} />
+              </span>
+              <div>
+                <h3 class="font-sans text-lg font-bold">{a.title}</h3>
+                <p class="mt-1 text-twig">{a.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Programs -->
+  <section id="programs" class="section bg-honey-soft" aria-labelledby="programs-title">
+    <div class="container-page">
+      <div class="max-w-2xl">
+        <h2 id="programs-title" class="section-title">Growing With Your Child</h2>
+        <h3 class="text-xl font-semibold">Care and learning for every stage — from 6 weeks through school age.</h3>
+        <p class="lead mt-4">Children can grow with us from their earliest days through Pre-K, moving into new classrooms alongside familiar faces, friends, and teachers.</p>
+      </div>
+      <div class="mt-12">
+        <ProgramPath />
+      </div>
+      <div class="mt-12 flex flex-col gap-4 rounded-3xl bg-white p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div class="flex gap-4">
+          <Icon name="bus" class="h-8 w-8 shrink-0 text-sky-deep" />
+          <p>
+            <strong>Before & After School-Up to 12 years of age. </strong> A welcoming place for school-age children before and after the school day, with transportation available
+            from select Waterbury public schools. Pick up and Drop off is available through the Waterbury Public
+            School system
+          </p>
+        </div>
+        <a href="/day-care-services/#school-age" class="btn btn-secondary shrink-0">Before and after school</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Monthly theme + daily rhythm -->
+  <section class="section" aria-labelledby="learning-title">
+    <div class="container-page">
+      <h2 id="learning-title" class="sr-only">Learning and daily routine</h2>
+      <div class="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+        <div class="rounded-[var(--radius-panel)] bg-sky p-8 sm:p-10">
+          <ThemeOfMonth />
+        </div>
+        <div class="sm:p-4">
+          <h3 class="text-2xl">What to Expect Each Day</h3>
+          <p class="mt-4 text-twig">From learning and play to snacks and rest, our days are designed around the needs of growing children.</p>
+          <ul class="mt-6 space-y-5">
+            <li class="flex gap-4">
+              <Icon name="apple" class="h-7 w-7 shrink-0 text-sky-deep" />
+              <p>We serve a <strong>morning and afternoon snack</strong> each day. Families send their child’s lunch from home.</p>
+            </li>
+            <li class="flex gap-4">
+              <Icon name="moon" class="h-7 w-7 shrink-0 text-sky-deep" />
+              <p><strong>Nap time is 12:00 to 2:30 PM.</strong>, giving children time to rest and recharge. Infants follow their own
+individual sleep schedules.</p>
+            </li>
+            <li class="flex gap-4">
+              <Icon name="book" class="h-7 w-7 shrink-0 text-sky-deep" />
+              <p>Our lessons and activities are guided by the <strong>Connecticut Early Learning and Development Standards</strong>, helping children build skills and confidence as they grow.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Families -->
+  <section class="section bg-sky" aria-labelledby="families-title">
+    <div class="container-page grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:items-start">
+      <div>
+        <h2 id="families-title" class="section-title">Why Families Choose KJ's</h2>
+        <p class="lead mt-4">
+          The greatest compliment we can receive is when families choose KJ's again and again. Some of the
+          parents who once learned and grew in our classrooms now trust us to care for their own children.
+        </p>
+        <Image
+          src={homePhoto}
+          alt="The front of KJ's Eagle Nest Learning Center"
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 1024px) 40vw, 100vw"
+          class="mt-8 aspect-[4/3] w-full rounded-3xl object-cover"
+        />
+      </div>
+      <div class="space-y-6">
+        <h3 class="text-2xl">Hear From Our Families</h3>
+        {
+          testimonials.map((t) => (
+            <figure class="rounded-3xl bg-white p-6 sm:p-8">
+              <blockquote class="font-display text-xl leading-snug">
+                <p>“{t.data.quote}”</p>
+              </blockquote>
+              <figcaption class="mt-4 text-twig">
+                <strong class="text-bark">{t.data.name}</strong>, {t.data.relation}
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Tour -->
+  <section class="section" aria-labelledby="tour-title">
+    <div class="container-page">
+      <div class="rounded-[var(--radius-panel)] bg-honey-soft px-6 py-10 sm:px-12 sm:py-14">
+        <h2 id="tour-title" class="section-title">Come see the classrooms</h2>
+        <h3 class="text-xl font-bold">Now enrolling • Early Start CT families welcome</h3>
+        <p class="lead prose-width mt-3">Leave your name and email and we’ll reach out to set up a time to visit.</p>
+        <div class="mt-8 max-w-3xl">
+          <TourForm client:visible />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
