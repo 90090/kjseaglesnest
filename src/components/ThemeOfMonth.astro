@@ -37,13 +37,13 @@ const fieldsFor = (d: Data) =>
     <div class="theme-of-month">
       {rendered.map(({ entry, Content }) => (
         <article data-month={entry.data.month} hidden={entry.id !== fallback.id}>
-          <p class="font-bold text-sky-deep">Theme of the Month</p>
+          <p class="font-bold text-forest">Theme of the Month</p>
           <h3 class="mt-1 text-4xl sm:text-5xl">{monthName(entry.data.month)}</h3>
 
           <dl class="mt-6 grid gap-3 sm:grid-cols-2">
             {fieldsFor(entry.data).map(([label, value, wide]) => (
               <div class:list={['rounded-2xl bg-white px-4 py-3', wide && 'sm:col-span-2']}>
-                <dt class="text-sm font-bold text-sky-deep">{label}</dt>
+                <dt class="text-sm font-bold text-forest">{label}</dt>
                 <dd class="mt-0.5 flex items-center gap-2 text-lg font-bold">
                   {label === 'Color' && (
                     <span

@@ -3,25 +3,25 @@ import { nav, site, fullAddress, directionsUrl } from '../data/site';
 const year = new Date().getFullYear();
 ---
 
-<footer class="mt-auto bg-bark text-white">
+<footer class="mt-auto bg-forest text-white">
   <div class="container-page grid gap-10 py-14 md:grid-cols-[1.2fr_1fr_1fr]">
     <div>
       <div class="inline-block rounded-2xl bg-white p-3">
         <img src="/images/logo.svg" alt={site.name} width="112" height="100" class="h-24 w-auto" loading="lazy" />
       </div>
-      <p class="mt-5 max-w-xs text-white/85">
-        Licensed by the Connecticut Office of Early Childhood, license #{site.licenseNumber}. NAEYC accredited.
+      <p class="mt-5 max-w-xs text-white/90">
+        Licensed by the Connecticut Office of Early Childhood, license #{site.licenseNumber}.
       </p>
     </div>
 
     <div>
       <h2 class="text-xl text-white">Visit or call</h2>
-      <address class="mt-4 space-y-2 not-italic text-white/85">
+      <address class="mt-4 space-y-2 not-italic text-white/90">
         <p><a href={directionsUrl} class="text-white decoration-honey">{fullAddress}</a></p>
         <p><a href={site.phoneHref} class="text-white decoration-honey">{site.phone}</a></p>
         <p><a href={`mailto:${site.email}`} class="text-white decoration-honey">{site.email}</a></p>
       </address>
-      <dl class="mt-5 space-y-1 text-white/85">
+      <dl class="mt-5 space-y-1 text-white/90">
         {
           site.hours.map((h) => (
             <div>
@@ -38,7 +38,7 @@ const year = new Date().getFullYear();
         {
           nav.map((item) => (
             <li>
-              <a href={item.href} class="text-white/85 no-underline hover:text-white hover:underline">
+              <a href={item.href} class="text-white/90 no-underline hover:text-white hover:underline">
                 {item.label}
               </a>
             </li>
@@ -48,8 +48,8 @@ const year = new Date().getFullYear();
       </ul>
     </nav>
   </div>
-  <div class="border-t border-white/15">
-    <p class="container-page py-5 text-sm text-white/70">
+  <div class="border-t border-white/20 bg-forest-deep">
+    <p class="container-page py-5 text-sm text-white/80">
       &copy; {year} {site.name}. Closures are texted directly to families.
     </p>
   </div>

@@ -67,7 +67,7 @@ export default function ContactForm() {
     errors[f] ? <p id={`${id}-${f}-error`} className="field-error">{errors[f]}</p> : null;
 
   return (
-    <form onSubmit={onSubmit} noValidate className="relative grid gap-5 sm:grid-cols-2">
+    <form id='contact-form' onSubmit={onSubmit} noValidate className="relative grid gap-5 sm:grid-cols-2">
       <Honeypot value={honeypot} onChange={setHoneypot} />
 
       <div>

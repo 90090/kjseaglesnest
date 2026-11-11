@@ -123,7 +123,7 @@ const monthName = (ym: string) => new Date(`${ym}-15T12:00:00`).toLocaleDateStri
             <ul class="mt-8 space-y-3" aria-label="Upcoming themes">
               {upcoming.map((t) => (
                 <li class="flex items-baseline gap-4 rounded-2xl bg-sky px-5 py-4">
-                  <span class="w-24 shrink-0 font-bold text-sky-deep">{monthName(t.data.month)}</span>
+                  <span class="w-24 shrink-0 font-bold text-forest">{monthName(t.data.month)}</span>
                   <span>
                     <strong>{t.data.themes}</strong>
                     <span class="block text-twig">{t.data.specialDays}</span>

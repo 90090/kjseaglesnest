@@ -2,18 +2,22 @@
 @import "@fontsource-variable/fraunces/soft.css";
 @import "@fontsource-variable/atkinson-hyperlegible-next";
 
-/* Palette is related to the logo (bark brown + honey gold) with a sky blue for calm and contrast */
+/* Palette is related to the logo (bark brown + honey gold), with sky blue for calm
+   and forest green as the bold accent */
 @theme {
   --font-display: "Fraunces Variable", "Cooper Black", Georgia, serif;
   --font-sans: "Atkinson Hyperlegible Next Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  --color-bark: #3a2618;      /* body text, headings */
-  --color-twig: #7a5234;      /* secondary text */
-  --color-honey: #f5b82e;     /* buttons, highlights */
-  --color-honey-soft: #fdefc7;/* warm section backgrounds */
-  --color-sky: #e3f0f6;       /* cool section backgrounds */
-  --color-sky-deep: #2b6886;  /* links, focus, secondary buttons */
-  --color-line: #e8ddd2;      /* borders */
+  --color-bark: #3a2618;        /* body text, headings */
+  --color-twig: #7a5234;        /* secondary text */
+  --color-honey: #f5b82e;       /* primary buttons, highlights */
+  --color-honey-soft: #fdefc7;  /* warm section backgrounds */
+  --color-sky: #e3f0f6;         /* cool section backgrounds */
+  --color-sky-deep: #2b6886;    /* links, focus */
+  --color-forest: #2f6b3a;      /* accent: secondary buttons, title bars, footer */
+  --color-forest-deep: #245530; /* forest hover / pressed */
+  --color-forest-soft: #e4f1e7; /* light green tint */
+  --color-line: #e8ddd2;        /* borders */
 
   --radius-panel: 2rem;
 }
@@ -31,6 +35,11 @@
     @apply bg-white font-sans text-bark antialiased;
     font-size: 1.0625rem;
     line-height: 1.65;
+  }
+
+  ::selection {
+    background: var(--color-forest);
+    color: #fff;
   }
 
   h1, h2, h3, .font-display {
@@ -66,16 +75,27 @@
     @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-bold no-underline transition-colors;
   }
   .btn-primary { @apply bg-honey text-bark hover:bg-[#e9a816]; }
-  .btn-secondary { @apply border-2 border-sky-deep bg-white text-sky-deep hover:bg-sky; }
+  .btn-secondary { @apply border-2 border-forest bg-white text-forest hover:bg-forest hover:text-white; }
+  .btn-forest { @apply bg-forest text-white hover:bg-forest-deep; }
 
   .section { @apply py-16 sm:py-20; }
   .section-title { @apply text-3xl sm:text-4xl; }
+  /* Short green bar under every section title */
+  .section-title::after {
+    content: "";
+    display: block;
+    width: 3.5rem;
+    height: 5px;
+    margin-top: 0.75rem;
+    border-radius: 999px;
+    background: var(--color-forest);
+  }
   .lead { @apply text-lg text-twig sm:text-xl; }
 
   /* Form fields (used by the React forms) */
   .field-label { @apply mb-1.5 block font-bold; }
   .field-input {
-    @apply w-full rounded-xl border-2 border-line bg-white px-4 py-3 text-bark placeholder:text-twig/60 focus:border-sky-deep focus:outline-none;
+    @apply w-full rounded-xl border-2 border-line bg-white px-4 py-3 text-bark placeholder:text-twig/60 focus:border-forest focus:outline-none;
   }
   .field-input[aria-invalid="true"] { @apply border-red-700; }
   .field-error { @apply mt-1.5 text-sm font-bold text-red-800; }

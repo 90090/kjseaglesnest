@@ -51,7 +51,7 @@ export default function TourForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="relative grid gap-4 sm:grid-cols-[1fr_1fr_auto] sm:items-start">
+    <form id='tour-form' onSubmit={onSubmit} noValidate className="relative grid gap-4 sm:grid-cols-[1fr_1fr_auto] sm:items-start">
       <Honeypot value={honeypot} onChange={setHoneypot} />
 
       <div>
