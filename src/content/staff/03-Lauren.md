@@ -5,7 +5,7 @@ order: 3
 photo: ../../assets/staff/lauren.webp   # TODO: add a photo to src/assets/staff/ and uncomment
 photoAlt: "Lauren smiling"
 certifications:
-  - CPR
+  - CPR & First Aid Certified
   - Medication Administration
 signsASL: false
 ---

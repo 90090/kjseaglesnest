@@ -8,6 +8,7 @@ import TourForm from '../components/forms/TourForm';
 import { site } from '../data/site';
 import homePhoto from '../assets/photos/home.webp';
 import { Image } from 'astro:assets';
+import heroPhoto from '../assets/photos/hero.jpg';
 
 const testimonials = (await getCollection('testimonials', (t) => t.data.featured)).slice(0, 3);
 
@@ -27,34 +28,44 @@ const assurances = [
 >
   <!-- Hero: the eagle perches on the top edge of the panel -->
   <section class="container-page pt-28 sm:pt-40">
-    <div class="relative rounded-[var(--radius-panel)] bg-forest-soft px-8 pt-10 pb-12 sm:px-12 sm:pt-16 sm:pb-16">
-      <img
-        src="/images/eagle.svg"
-        alt=""
-        width="177"
-        height="150"
-        class="pointer-events-none absolute right-5 bottom-[calc(100%-2.25rem)] w-28 sm:right-12 sm:w-36 lg:right-20 lg:w-40"
-      />
-      <h1 class="max-w-[13ch] text-5xl sm:text-6xl lg:text-7xl">Where Little Ones Learn, Grow & Belong</h1>
-      <p class="lead prose-width mt-6">
-        Care that feels like family, with learning experiences designed to help every child grow with confidence.
-        Providing infant care, preschool, and before and after school programs serving the Greater {site.address.city} Region in Connecticut.
-      </p>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a href="/contact/#tour" class="btn btn-primary">Book a tour</a>
-        <a href="#programs" class="btn btn-secondary">See our programs</a>
+    <div class="relative grid gap-10 rounded-[var(--radius-panel)] bg-sky px-8 pt-10 pb-12 sm:px-12 sm:pt-16 sm:pb-16 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-12">
+      <div>
+        <h1 class="max-w-[13ch] text-5xl sm:text-6xl xl:text-7xl">Where Little Ones Learn, Grow & Belong</h1>
+        <p class="lead prose-width mt-6">
+          Care that feels like family, with learning experiences designed to help every child grow with confidence.
+          Providing infant care, preschool, and before and after school programs serving the Greater {site.address.city} Region in Connecticut.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/contact/#tour" class="btn btn-primary">Book a tour</a>
+          <a href="#programs" class="btn btn-secondary">See our programs</a>
+        </div>
       </div>
+
+      <Image
+        src={heroPhoto}
+        alt="{Photo of classroom}"
+        widths={[480, 800, 1200]}
+        sizes="(min-width: 1024px) 45vw, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="aspect-[4/3] w-full rounded-3xl object-cover lg:aspect-[4/5]"
+      />
     </div>
   </section>
 
   <!-- Assurances -->
   <section class="section" aria-labelledby="assurances-title">
     <div class="container-page">
-      <h2 id="assurances-title" class="section-title">What families can count on</h2>
-      <p class="lead prose-width mt-6">
-        Choosing the right care means knowing your
-        child is in a safe, supportive environment every day.
-      </p>
+      <div class="flex items-end justify-between gap-6">
+        <div>
+          <h2 id="assurances-title" class="section-title">What families can count on</h2>
+          <p class="lead prose-width mt-6">
+            Choosing the right care means knowing your
+            child is in a safe, supportive environment every day.
+          </p>
+        </div>
+      </div>
+
       <ul class="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
         {
           assurances.map((a) => (
@@ -76,14 +87,26 @@ const assurances = [
   <!-- Programs -->
   <section id="programs" class="section bg-honey-soft" aria-labelledby="programs-title">
     <div class="container-page">
-      <div class="max-w-2xl">
-        <h2 id="programs-title" class="section-title">Growing With Your Child</h2>
-        <h3 class="text-xl font-semibold">Care and learning for every stage — from 6 weeks through school age.</h3>
-        <p class="lead mt-4">Children can grow with us from their earliest days through Pre-K, moving into new classrooms alongside familiar faces, friends, and teachers.</p>
+      <div class="flex items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <h2 id="programs-title" class="section-title">Growing With Your Child</h2>
+          <h3 class="text-xl font-semibold">Care and learning for every stage — from 6 weeks through school age.</h3>
+          <p class="lead mt-4">Children can grow with us from their earliest days through Pre-K, moving into new classrooms alongside familiar faces, friends, and teachers.</p>
+        </div>
+        <img
+          src="/images/eagle.svg"
+          alt=""
+          width="177"
+          height="150"
+          loading="lazy"
+          class="pointer-events-none hidden w-28 shrink-0 -scale-x-100 sm:block lg:w-36"
+        />
       </div>
+
       <div class="mt-12">
         <ProgramPath />
       </div>
+
       <div class="mt-12 flex flex-col gap-4 rounded-3xl bg-white p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
         <div class="flex gap-4">
           <Icon name="bus" class="h-8 w-8 shrink-0 text-sky-deep" />

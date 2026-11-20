@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { sendEmail, EmailConfigError, TEMPLATES } from '../../lib/emailjs';
+import { sendForm, EmailConfigError, type FormName } from '../../lib/sendForm';
 
 export type Status = 'idle' | 'sending' | 'sent' | 'error';
 
-/** Shared submit logic for the EmailJS forms: status, error message, and honeypot check. */
-export function useEmailForm(template: keyof typeof TEMPLATES) {
+/** Shared submit logic for the forms: status, error message, and honeypot check. */
+export function useEmailForm(form: FormName) {
   const [status, setStatus] = useState<Status>('idle');
   const [errorMessage, setErrorMessage] = useState('');
 
@@ -17,7 +17,7 @@ export function useEmailForm(template: keyof typeof TEMPLATES) {
     setStatus('sending');
     setErrorMessage('');
     try {
-      await sendEmail(template, params);
+      await sendForm(form, params);
       setStatus('sent');
     } catch (err) {
       console.error(err);

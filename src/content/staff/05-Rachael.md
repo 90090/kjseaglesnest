@@ -5,7 +5,8 @@ order: 5
 photo: ../../assets/staff/rachael.webp   # TODO: add a photo to src/assets/staff/ and uncomment
 photoAlt: "Rachael smiling"
 certifications:
-  - CPR
+  - CPR & First Aid Certified
+  - Medication Administration
 signsASL: false
 ---
 

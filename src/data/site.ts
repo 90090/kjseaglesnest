@@ -8,7 +8,7 @@ export const site = {
 
   phone: '(475) 233-2918',
   phoneHref: 'tel:+14752332918',
-  email: 'info@example.com',
+  email: 'KJsEaglesNest@gmail.com',
   address: {
     street: '553 Plank Rd',
     city: 'Waterbury',
@@ -25,7 +25,15 @@ export const site = {
   licenseNumber: 'DCCC-00000',
 
   // TODO: Waterbury public schools whose buses drop off here
-  busRoutes: ['All Magnet Schools', 'Dual Language', 'Gilmartin etc.'],
+    // Waterbury public schools whose buses drop off at the center
+  busRoutes: [
+    { name: 'H.S. Chase Elementary School', url: 'https://chase.waterbury.k12.ct.us/' },
+    { name: 'Roberto Clemente International Dual Language School', url: 'https://international.waterbury.k12.ct.us/' },
+    { name: 'Waterbury Arts Magnet School', url: 'https://wams.waterbury.k12.ct.us/' },
+    { name: 'Rotella Interdistrict Magnet School', url: 'https://rotella.waterbury.k12.ct.us/' },
+    { name: 'Margaret M. Generali Elementary School', url: 'https://generali.waterbury.k12.ct.us/' },
+    { name: 'John G. Gilmartin Elementary School', url: 'https://gilmartin.waterbury.k12.ct.us/' },
+  ],
 
   enrollmentPacketUrl: '/documents/enrollment-packet.pdf',
 } as const;

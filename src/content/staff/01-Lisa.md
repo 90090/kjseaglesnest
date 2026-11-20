@@ -5,7 +5,7 @@ order: 1
 photo: ../../assets/staff/lisa.webp   # TODO: add a photo to src/assets/staff/ and uncomment
 photoAlt: "Lisa smiling"
 certifications:
-  - CPR
+  - CPR & First Aid Certified
   - Medication Administration
 signsASL: false
 ---

@@ -1,22 +1,22 @@
 [
   {
     "id": "t1",
-    "quote": "Placeholder testimonial. A parent's words about what their family loves about KJ's Eagles Nest.",
-    "name": "[Parent name]",
+    "quote": "I was super nervous to trust anyone with my son, and it was really hard to start working knowing that my baby was going to be with strangers. Well strangers became like family. The staff is Friendly reliable, and genuinely care about my baby and his needs. Glad we chose eagles nest wouldn’t have it any other way.",
+    "name": "Samantha Diaz",
     "relation": "Parent of a toddler",
     "featured": true
   },
   {
     "id": "t2",
-    "quote": "Placeholder testimonial. Ideally from a parent who went here as a child and now brings their own kids.",
-    "name": "[Parent name]",
-    "relation": "Former student, now a parent",
+    "quote": "Great, Personable Staff. Very thorough Daily Reports.",
+    "name": "Robert Sapp",
+    "relation": "Parent",
     "featured": true
   },
   {
     "id": "t3",
-    "quote": "Placeholder testimonial about the teachers, communication, or how their child has grown.",
-    "name": "[Parent name]",
+    "quote": "My daughter, at 1 year old, did amazing here! There are very few teachers that care in the City of Waterbury, and this facility carries such an amazing team of teachers. … She cried the first week, but the following week she was so happy to be there. … She learned so much from there and is considered one of the most talkative toddlers in the Head Start program she’s in now. I’m telling you parents, you would never regret sending your child here!",
+    "name": "Nera",
     "relation": "Parent of a Pre-K student",
     "featured": true
   }

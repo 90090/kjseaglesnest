@@ -5,7 +5,8 @@ order: 4
 photo: ../../assets/staff/lauryn.webp   # TODO: add a photo to src/assets/staff/ and uncomment
 photoAlt: "Lauryn smiling"
 certifications:
-  - CPR
+  - CPR & First Aid Certified
+  - Medication Administration
 signsASL: false
 ---
 

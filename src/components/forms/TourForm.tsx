@@ -1,7 +1,7 @@
 import { useId, useRef, useState } from 'react';
 import { useEmailForm } from './useEmailForm';
 import { Honeypot } from './Honeypot';
-import { isValidEmail } from '../../lib/emailjs';
+   import { isValidEmail } from '../../lib/sendForm';
 
 type Errors = Partial<Record<'name' | 'email', string>>;
 
