@@ -1,9 +1,9 @@
 ---
-name: "Alexis Benjamin"
-role: Teacher
-order: 2
-photo: ../../assets/staff/alexis.webp   # TODO: add a photo to src/assets/staff/ and uncomment
-photoAlt: "Alexis smiling"
+name: "Rachael Witkowski"
+role: Infant Room Lead Teacher
+order: 3
+photo: ../../assets/staff/rachael.webp   # TODO: add a photo to src/assets/staff/ and uncomment
+photoAlt: "Rachael smiling"
 certifications:
   - CPR & First Aid Certified
   - Medication Administration

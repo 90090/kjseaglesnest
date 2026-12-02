@@ -22,7 +22,7 @@ export const site = {
   ],
 
   // TODO: CT Office of Early Childhood license number
-  licenseNumber: 'DCCC-00000',
+  licenseNumber: 'DCCC-70566',
 
   // TODO: Waterbury public schools whose buses drop off here
     // Waterbury public schools whose buses drop off at the center
@@ -44,7 +44,7 @@ export const directionsUrl = `https://maps.app.goo.gl/Q1XgRjZJzk8tFXAY8`;
 export const nav = [
   { href: '/', label: 'Home' },
   { href: '/about/', label: 'About' },
-  { href: '/day-care-services/', label: 'Day Care Services' },
+  { href: '/early-learning-program/', label: 'Early Learning Program' },
   { href: '/preschool/', label: 'Pre-School' },
   { href: '/faqs/', label: "FAQ's" },
   { href: '/staff/', label: 'Staff' },
@@ -56,19 +56,19 @@ export const programs = [
     name: 'Infant',
     ages: '6 weeks to 1 year',
     summary: 'Nurturing, individualized care that follows your baby’s natural feeding and sleep schedule, with plenty of one-on-one attention.',
-    href: '/day-care-services/#infant',
+    href: '/early-learning-program/#infant',
   },
   {
     name: 'Waddler',
     ages: '10 months to 2 years',
     summary: 'A safe space for little ones to crawl, cruise, explore, and take those exciting first steps — while building early language and communication skills.',
-    href: '/day-care-services/#waddler',
+    href: '/early-learning-program/#waddler',
   },
   {
     name: 'Toddler',
     ages: '2 to 3 years',
     summary: 'Play-based learning, growing independence, simple routines, and lots of opportunities to practice sharing, communicating, and being a good friend.',
-    href: '/day-care-services/#toddler',
+    href: '/early-learning-program/#toddler',
   },
   {
     name: 'Pre-K',

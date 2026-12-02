@@ -1,0 +1,103 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Path or URL of a 1200x630 share image */
+  image?: string;
+  imageAlt?: string;
+  canonicalURL?: string | URL;
+  noindex?: boolean;
+  /** Extra JSON-LD objects for this page (e.g. FAQPage) */
+  schema?: Record<string, unknown>[];
+}
+
+const base = Astro.site ?? Astro.url;
+
+const {
+  title,
+  description,
+  image = '/og-image.png',
+  imageAlt = `${site.name}, ${site.address.city}, CT`,
+  canonicalURL = new URL(Astro.url.pathname, base),
+  noindex = false,
+  schema = [],
+} = Astro.props;
+
+const isHome = Astro.url.pathname === '/';
+const fullTitle = isHome
+  ? `${site.name} | Day Care & Pre-K in ${site.address.city}, CT`
+  : `${title} | ${site.name}`;
+const canonical = new URL(canonicalURL, base).href;
+const absoluteImage = new URL(image, base).href;
+const siteUrl = new URL('/', base).href;
+
+// TODO: add the center's Facebook / Instagram / Google Business Profile URLs
+const sameAs: string[] = [];
+
+// Child care structured data: helps Google show the address, hours and phone in search results.
+// Hours match the FAQ (Mon–Fri 7:30 AM – 5:30 PM); update both if they change.
+const childCareSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ChildCare',
+  '@id': `${siteUrl}#childcare`,
+  name: site.name,
+  description:
+    'Infant, waddler, toddler, and Pre-K care plus before and after school programs. Licensed by the Connecticut Office of Early Childhood. Early Start CT families welcome.',
+  url: siteUrl,
+  logo: new URL('/images/logo.svg', base).href,
+  image: absoluteImage,
+  telephone: site.phoneHref.replace(/^tel:/, ''),
+  email: site.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressRegion: site.address.state,
+    postalCode: site.address.zip,
+    addressCountry: 'US',
+  },
+  areaServed: { '@type': 'City', name: `${site.address.city}, CT` },
+  knowsLanguage: ['English', 'American Sign Language'],
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '07:30',
+      closes: '17:30',
+    },
+  ],
+  ...(sameAs.length > 0 && { sameAs }),
+};
+---
+
+<!-- ── Primary ─────────────────────────────────────────── -->
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<link rel="sitemap" href="/sitemap-index.xml" />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+<!-- ── Open Graph (Facebook, iMessage previews, etc.) ──── -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content={canonical} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={absoluteImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content="en_US" />
+
+<!-- ── Twitter / X Card ───────────────────────────────── -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={absoluteImage} />
+<meta name="twitter:image:alt" content={imageAlt} />
+
+<!-- ── Structured Data (JSON-LD) ──────────────────────── -->
+<script type="application/ld+json" set:html={JSON.stringify(childCareSchema)} />
+{schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}

@@ -7,7 +7,7 @@ import tailwindcss from '@tailwindcss/vite';
 // https://astro.build/config
 export default defineConfig({
   // TODO: replace with the real domain before deploying (used for sitemap + canonical URLs)
-  site: 'https://www.kjseaglesnestlearningcenter.com',
+  site: 'https://kjseaglesnestlearningcenter.com',
   integrations: [react(), sitemap()],
   vite: {
     plugins: [tailwindcss()],

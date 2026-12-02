@@ -1,9 +1,9 @@
 ---
-name: "Rachael Witkowski"
-role: Infant Room Lead Teacher
-order: 5
-photo: ../../assets/staff/rachael.webp   # TODO: add a photo to src/assets/staff/ and uncomment
-photoAlt: "Rachael smiling"
+name: "Lauren Dwyer"
+role: Asisstant Director and Teacher
+order: 2
+photo: ../../assets/staff/lauren.webp   # TODO: add a photo to src/assets/staff/ and uncomment
+photoAlt: "Lauren smiling"
 certifications:
   - CPR & First Aid Certified
   - Medication Administration

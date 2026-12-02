@@ -1,9 +1,9 @@
 ---
-name: "Lauren Dwyer"
-role: Asisstant Director and Teacher
-order: 3
-photo: ../../assets/staff/lauren.webp   # TODO: add a photo to src/assets/staff/ and uncomment
-photoAlt: "Lauren smiling"
+name: "Alexis Benjamin"
+role: Teacher
+order: 5
+photo: ../../assets/staff/alexis.webp   # TODO: add a photo to src/assets/staff/ and uncomment
+photoAlt: "Alexis smiling"
 certifications:
   - CPR & First Aid Certified
   - Medication Administration
